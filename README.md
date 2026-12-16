@@ -1,45 +1,34 @@
-# partner.stoklot.ru — портал поставщиков СТОКЛОТ
+# partner-stoklot — портал поставщиков СТОКЛОТ
 
-Отдельный статический сайт от витрины [stoklot.ru](https://stoklot.ru) (репозиторий chistobaza / shopBH). Свой деплой на поддомен **partner.stoklot.ru**.
+Статический сайт для поставщиков. Отдельный репозиторий от витрины [chistobaza](https://github.com/desidesioss/chistobaza).
 
-## Команды
+## Сайт (GitHub Pages, как у chistobaza)
+
+| | |
+|---|---|
+| **Публичный URL** | [https://desidesioss.github.io/partner-stoklot/](https://desidesioss.github.io/partner-stoklot/) |
+| **Репозиторий** | [github.com/desidesioss/partner-stoklot](https://github.com/desidesioss/partner-stoklot) |
+| **Ветка / папка** | `main`, корень `/` |
+| **Custom domain** | не используем (файла `CNAME` нет) |
+
+В GitHub: **Settings → Pages → Build from branch → main / (root)**. HTTPS включён.
+
+С магазина ссылка «Поставщикам» ведёт на `SITE_PARTNER_ORIGIN` в `data/site.js` репозитория **chistobaza**.
+
+## Локально
 
 ```bash
-npm run build   # собрать HTML
-npm start       # http://127.0.0.1:4174/
+npm run build
+npm start
 ```
 
-## Отдельный репозиторий Git
+Сервер по умолчанию: `http://127.0.0.1:4174/`
 
-Папку можно вынести в отдельный remote:
+## URL в коде
 
-```bash
-cd partner-stoklot
-git init
-git add .
-git commit -m "feat: portal for suppliers"
-git remote add origin <URL-вашего-репо-partner-stoklot>
-git push -u origin main
-```
+`data/site.js`:
 
-Деплой: **GitHub Pages** из ветки `main` (корень репозитория). Домен в `CNAME` → `partner.stoklot.ru`.
+- `SITE_ORIGIN` — этот портал (canonical, Open Graph)
+- `STORE_ORIGIN` — витрина покупателей на GitHub Pages
 
-Репозиторий: https://github.com/desidesioss/partner-stoklot
-
-DNS у регистратора домена `stoklot.ru`:
-
-| Тип | Имя | Значение |
-|-----|-----|----------|
-| CNAME | `partner` | `desidesioss.github.io` |
-
-После первого деплоя в репозитории **Settings → Pages** проверьте, что указан custom domain `partner.stoklot.ru` и включён HTTPS.
-
-## Связь с магазином
-
-На основном сайте в шапке и футере ссылка «Поставщикам» ведёт на `SITE_PARTNER_ORIGIN` в `data/site.js` магазина (сейчас `https://partner.stoklot.ru`).
-
-Стили: копия `css/site.css` из магазина + `css/partner.css`. После правок токенов в магазине имеет смысл обновить копию `site.css` здесь.
-
-## Демо регистрации
-
-Заявка и вход сохраняются в `localStorage` (`partner_stoklot_*`). Отправки на сервер пока нет. Кабинет `/kabinet/` — заглушка после входа.
+После правок в `data/site.js` или `scripts/` выполните `npm run build` и закоммитьте сгенерированные `index.html`.

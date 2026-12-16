@@ -69,7 +69,7 @@ http.createServer((req, res) => {
     streamFile(file, req, res);
   });
 }).listen(port, "0.0.0.0", () => {
-  console.log(`partner.stoklot (local): http://127.0.0.1:${port}/`);
+  console.log(`partner-stoklot (local): http://127.0.0.1:${port}/`);
   for (const list of Object.values(os.networkInterfaces())) {
     for (const net of list || []) {
       if ((net.family === "IPv4" || net.family === 4) && !net.internal) {

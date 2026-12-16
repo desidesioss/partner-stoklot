@@ -49,8 +49,14 @@ function assetHref(fromDir, file) {
 
 function canonUrl(pathname) {
   const base = SITE_ORIGIN.replace(/\/$/, "");
-  const pathPart = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  return `${base}${pathPart}`;
+  const pathPart = String(pathname || "/").replace(/^\//, "");
+  return pathPart ? `${base}/${pathPart}` : `${base}/`;
+}
+
+function storeHref(slug = "") {
+  const base = STORE_ORIGIN.replace(/\/$/, "");
+  const part = String(slug).replace(/^\//, "").replace(/\/$/, "");
+  return part ? `${base}/${part}/` : `${base}/`;
 }
 
 function header(dir, current) {
@@ -73,7 +79,7 @@ function header(dir, current) {
       </a>
       <nav class="partner-inline-nav" aria-label="Разделы портала">${navLinks}</nav>
       <div class="header-actions">
-        <a class="header-store-link" href="${e(STORE_ORIGIN)}">Магазин для опта</a>
+        <a class="header-store-link" href="${e(storeHref())}">Магазин для опта</a>
         <a class="header-contacts" href="${e(pageHref(dir, "login"))}">Войти</a>
         <a class="btn btn-primary" href="${e(registerHref)}">Стать поставщиком</a>
       </div>
@@ -89,7 +95,7 @@ function footer(dir) {
         <a class="logo logo-img logo-img--footer" href="${e(pageHref(dir, ""))}">
           <img src="${e(logoSrc)}" alt="${e(SITE_BRAND_LOGO_ALT)}" width="240" height="${Math.round((240 * SITE_BRAND_LOGO_HEIGHT) / SITE_BRAND_LOGO_WIDTH)}" loading="lazy" decoding="async">
         </a>
-        <p class="hint footer-lede"><a href="${e(STORE_ORIGIN)}">Витрина СТОКЛОТ</a> · <a href="${e(pageHref(dir, "usloviya"))}">Условия для поставщиков</a></p>
+        <p class="hint footer-lede"><a href="${e(storeHref())}">Витрина СТОКЛОТ</a> · <a href="${e(pageHref(dir, "usloviya"))}">Условия для поставщиков</a></p>
       </div>
       <nav aria-label="Поставщикам">
         <p class="kicker">Поставщикам</p>
@@ -104,8 +110,8 @@ function footer(dir) {
         <p class="kicker">Документы</p>
         <ul>
           <li><a href="${e(pageHref(dir, "usloviya"))}">Условия сотрудничества</a></li>
-          <li><a href="${e(STORE_ORIGIN)}/dokumenty/">Документы магазина</a></li>
-          <li><a href="${e(STORE_ORIGIN)}/kontakty/">Контакты закупок (магазин)</a></li>
+          <li><a href="${e(storeHref("dokumenty"))}">Документы магазина</a></li>
+          <li><a href="${e(storeHref("kontakty"))}">Контакты закупок (магазин)</a></li>
         </ul>
       </nav>
     </div>

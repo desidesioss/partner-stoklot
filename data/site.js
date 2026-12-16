@@ -1,8 +1,10 @@
 export const SITE_NAME = "СТОКЛОТ, портал поставщиков";
 
-export const SITE_ORIGIN = "https://partner.stoklot.ru";
+/** GitHub Pages (репозиторий desidesioss/partner-stoklot) */
+export const SITE_ORIGIN = "https://desidesioss.github.io/partner-stoklot/";
 
-export const STORE_ORIGIN = "https://stoklot.ru";
+/** Витрина покупателей (desidesioss/chistobaza) */
+export const STORE_ORIGIN = "https://desidesioss.github.io/chistobaza/";
 
 export const SITE_BRAND_LOGO = "brand/stoklot-logo-mark.png";
 export const SITE_BRAND_LOGO_WIDTH = 1010;
