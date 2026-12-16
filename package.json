@@ -1,0 +1,9 @@
+{
+  "name": "partner-stoklot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
