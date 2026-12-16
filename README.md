@@ -22,7 +22,9 @@ git remote add origin <URL-вашего-репо-partner-stoklot>
 git push -u origin main
 ```
 
-Деплой: **GitHub Pages** (workflow `.github/workflows/pages.yml`), домен в `CNAME` → `partner.stoklot.ru`.
+Деплой: **GitHub Pages** из ветки `main` (корень репозитория). Домен в `CNAME` → `partner.stoklot.ru`.
+
+Репозиторий: https://github.com/desidesioss/partner-stoklot
 
 DNS у регистратора домена `stoklot.ru`:
 
