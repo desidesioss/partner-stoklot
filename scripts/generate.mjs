@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_NAME } from "../data/site.js";
-import { heroPartner, renderPage, stepsBlock } from "./layout.mjs";
+import { heroPartner, partnerCabinetMarkup, renderPage, stepsBlock } from "./layout.mjs";
+import { MIN_PASSWORD_LENGTH } from "../js/partner-auth.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -78,7 +79,7 @@ function homeBody(dir) {
   <section class="section">
     <div class="shell shell--narrow">
       <div class="partner-stub-banner" role="status">
-        Кабинет поставщика в разработке. Заявку можно подать уже сейчас: мы сохраним её локально в браузере (демо) до подключения CRM.
+        Кабинет поставщика в демо: подайте заявку, войдите и посмотрите разделы номенклатуры и поставок. Данные только в этом браузере.
       </div>
       <div class="actions" style="margin-top:1rem">
         <a class="btn btn-primary" href="${registerHref}">Подать заявку</a>
@@ -108,8 +109,8 @@ function registerBody(dir) {
           <label class="field" data-field="brands">Бренды и ваш статус<input class="field-input" name="brands" maxlength="240" placeholder="Например: дистрибьютор SYNERGETIC" required></label>
           <label class="field field-wide" data-field="categories">Категории и ассортимент<textarea class="field-input" name="categories" rows="3" maxlength="1200" required placeholder="Что готовы поставлять, SKU, объём в месяц"></textarea></label>
           <label class="field field-wide" data-field="comment">Комментарий<textarea class="field-input" name="comment" rows="2" maxlength="800"></textarea></label>
-          <label class="field" data-field="password">Пароль для будущего кабинета<input class="field-input" name="password" type="password" autocomplete="new-password" maxlength="64" required></label>
-          <label class="field" data-field="passwordConfirm">Повтор пароля<input class="field-input" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="64" required></label>
+          <label class="field" data-field="password">Пароль для будущего кабинета<input class="field-input" name="password" type="password" autocomplete="new-password" minlength="${MIN_PASSWORD_LENGTH}" maxlength="64" required></label>
+          <label class="field" data-field="passwordConfirm">Повтор пароля<input class="field-input" name="passwordConfirm" type="password" autocomplete="new-password" minlength="${MIN_PASSWORD_LENGTH}" maxlength="64" required></label>
         </div>
         <label class="checkline"><input type="checkbox" name="consent" required><span>Согласен с <a href="${pageHref(dir, "usloviya")}">условиями для поставщиков</a> и на обработку данных из анкеты.</span></label>
         <button class="btn btn-primary" type="submit">Отправить заявку</button>
@@ -140,18 +141,7 @@ function loginBody(dir) {
 }
 
 function kabinetBody(dir) {
-  return `<header class="page-hero"><div class="shell">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="${pageHref(dir, "")}">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Кабинет</span></nav>
-    <h1 class="display">Кабинет поставщика</h1>
-  </div></header>
-  <section class="section"><div class="shell shell--narrow kabinet-stub">
-    <p class="partner-stub-banner" role="status">Заглушка: номенклатура, поставки и отчёты появятся на следующем этапе.</p>
-    <p id="kabinet-greeting" class="hint"></p>
-    <div class="actions" style="justify-content:center;margin-top:1.25rem">
-      <a class="btn btn-ghost" href="${pageHref(dir, "")}">На главную портала</a>
-      <button class="btn btn-primary" type="button" id="partner-logout">Выйти</button>
-    </div>
-  </div></section>`;
+  return partnerCabinetMarkup(dir);
 }
 
 function termsBody(dir) {
@@ -202,7 +192,7 @@ const pages = [
   { dir: "", file: "index.html", current: "home", path: "/", title: `Поставщикам | ${SITE_NAME}`, description: "Портал для поставщиков СТОКЛОТ: заявка на сотрудничество, условия и вход в кабинет поставщика.", body: homeBody("") },
   { dir: "register", current: "register", path: "/register/", title: `Заявка поставщика | ${SITE_NAME}`, description: "Анкета поставщика для сток-маркетплейса СТОКЛОТ.", body: registerBody("register"), module: "js/register.js", robots: "noindex, follow" },
   { dir: "login", current: "login", path: "/login/", title: `Вход | ${SITE_NAME}`, description: "Вход в кабинет поставщика СТОКЛОТ.", body: loginBody("login"), module: "js/login.js", robots: "noindex, follow" },
-  { dir: "kabinet", current: "kabinet", path: "/kabinet/", title: `Кабинет поставщика | ${SITE_NAME}`, description: "Заглушка кабинета поставщика СТОКЛОТ.", body: kabinetBody("kabinet"), module: "js/kabinet.js", robots: "noindex, nofollow" },
+  { dir: "kabinet", current: "kabinet", path: "/kabinet/", title: `Кабинет поставщика | ${SITE_NAME}`, description: "Демо кабинета поставщика: профиль, номенклатура, поставки и документы до подключения CRM.", body: kabinetBody("kabinet"), module: "js/kabinet.js", robots: "noindex, nofollow" },
   { dir: "usloviya", current: "terms", path: "/usloviya/", title: `Условия | ${SITE_NAME}`, description: "Условия сотрудничества для поставщиков СТОКЛОТ.", body: termsBody("usloviya") },
   { dir: "voprosy", current: "faq", path: "/voprosy/", title: `Вопросы | ${SITE_NAME}`, description: "Ответы для поставщиков СТОКЛОТ.", body: faqBody("voprosy") },
 ];

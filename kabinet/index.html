@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кабинет поставщика | СТОКЛОТ, портал поставщиков</title>
-  <meta name="description" content="Заглушка кабинета поставщика СТОКЛОТ.">
+  <meta name="description" content="Демо кабинета поставщика: профиль, номенклатура, поставки и документы до подключения CRM.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://desidesioss.github.io/partner-stoklot/kabinet/">
   <meta property="og:title" content="Кабинет поставщика | СТОКЛОТ, портал поставщиков">
-  <meta property="og:description" content="Заглушка кабинета поставщика СТОКЛОТ.">
+  <meta property="og:description" content="Демо кабинета поставщика: профиль, номенклатура, поставки и документы до подключения CRM.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://desidesioss.github.io/partner-stoklot/kabinet/">
@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/partner.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Кабинет поставщика | СТОКЛОТ, портал поставщиков","description":"Заглушка кабинета поставщика СТОКЛОТ.","inLanguage":"ru-RU","url":"https://desidesioss.github.io/partner-stoklot/kabinet/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Кабинет поставщика | СТОКЛОТ, портал поставщиков","description":"Демо кабинета поставщика: профиль, номенклатура, поставки и документы до подключения CRM.","inLanguage":"ru-RU","url":"https://desidesioss.github.io/partner-stoklot/kabinet/"}]}</script>
 </head>
 <body>
   <a class="skip" href="#content">К содержанию</a>
@@ -39,18 +39,92 @@
   </header>
   <main id="content">
     <noscript><p class="shell hint">Форма заявки и вход работают с JavaScript.</p></noscript>
-    <header class="page-hero"><div class="shell">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="../">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Кабинет</span></nav>
-    <h1 class="display">Кабинет поставщика</h1>
-  </div></header>
-  <section class="section"><div class="shell shell--narrow kabinet-stub">
-    <p class="partner-stub-banner" role="status">Заглушка: номенклатура, поставки и отчёты появятся на следующем этапе.</p>
-    <p id="kabinet-greeting" class="hint"></p>
-    <div class="actions" style="justify-content:center;margin-top:1.25rem">
-      <a class="btn btn-ghost" href="../">На главную портала</a>
-      <button class="btn btn-primary" type="button" id="partner-logout">Выйти</button>
+    <section class="section cabinet-section">
+  <h1 class="visually-hidden">Личный кабинет поставщика</h1>
+  <div class="shell cabinet-shell dashboard-section" id="partner-dashboard">
+    <nav class="cabinet-nav" aria-label="Разделы кабинета поставщика">
+    <div class="cabinet-nav-head">
+      <span class="cabinet-nav-mark" aria-hidden="true"></span>
+      <p class="cabinet-nav-label">Кабинет поставщика</p>
     </div>
-  </div></section>
+    <div class="cabinet-nav-tabs" role="tablist" aria-orientation="vertical"><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-overview" data-cabinet-tab="overview" aria-controls="cabinet-panel-overview" aria-selected="true" tabindex="0">Обзор</button><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-profile" data-cabinet-tab="profile" aria-controls="cabinet-panel-profile" aria-selected="false" tabindex="-1">Профиль</button><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-catalog" data-cabinet-tab="catalog" aria-controls="cabinet-panel-catalog" aria-selected="false" tabindex="-1">Номенклатура</button><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-shipments" data-cabinet-tab="shipments" aria-controls="cabinet-panel-shipments" aria-selected="false" tabindex="-1">Поставки</button><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-documents" data-cabinet-tab="documents" aria-controls="cabinet-panel-documents" aria-selected="false" tabindex="-1">Документы</button><button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-procurement" data-cabinet-tab="procurement" aria-controls="cabinet-panel-procurement" aria-selected="false" tabindex="-1">Закупки</button></div>
+    <button class="btn btn-ghost cabinet-nav-logout" type="button" id="cabinet-logout">Выйти</button>
+  </nav>
+    <div class="cabinet-main">
+      <div class="cabinet-demo-banner auth-demo partner-demo-banner" role="note">
+        <p class="auth-demo-label">Демо-режим</p>
+        <p class="auth-demo-values">Кабинет работает только в этом браузере. Позиции и поставки ниже для примера. После CRM данные будут с сервера. Не используйте важные пароли.</p>
+      </div>
+      <header class="cabinet-welcome" id="cabinet-welcome">
+        <div class="cabinet-welcome-text">
+          <p class="cabinet-welcome-kicker">Поставщик</p>
+          <p class="cabinet-welcome-company" id="cabinet-welcome-company"></p>
+          <p class="partner-status-badge" id="cabinet-status-line" hidden></p>
+        </div>
+        <dl class="cabinet-welcome-stats partner-welcome-stats">
+          <div><dt>Позиций (демо)</dt><dd id="welcome-sku">0</dd></div>
+          <div><dt>Поставок (демо)</dt><dd id="welcome-shipments">0</dd></div>
+        </dl>
+      </header>
+      <div class="form-alert cabinet-main-alert" id="dashboard-alert" role="alert" hidden></div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-overview" data-cabinet-panel="overview" role="tabpanel" aria-labelledby="cabinet-tab-overview" tabindex="0">
+        <h2 class="cabinet-panel-title">Обзор</h2>
+        <p class="hint cabinet-panel-lede" id="overview-lede"></p>
+        <ul class="partner-checklist" id="overview-checklist">
+          <li>Анкета отправлена в демо-хранилище браузера</li>
+          <li>Закупки ответят на почту из анкеты в срок до 5 раб. дней</li>
+          <li>После договора и ЭДО позиции выводятся на <a href="https://desidesioss.github.io/chistobaza/">витрину опта</a></li>
+        </ul>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-profile" data-cabinet-panel="profile" role="tabpanel" aria-labelledby="cabinet-tab-profile" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Профиль</h2>
+        <p class="hint">Данные из заявки. Изменения через менеджера закупок до подключения CRM.</p>
+        <dl class="partner-profile-dl" id="partner-profile"></dl>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-catalog" data-cabinet-panel="catalog" role="tabpanel" aria-labelledby="cabinet-tab-catalog" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Номенклатура</h2>
+        <p class="hint">Пример карточек в демо. В проде список синхронизируется с витриной.</p>
+        <div class="table-scroll">
+          <table class="orders-table" id="catalog-table">
+            <thead><tr><th>SKU</th><th>Название</th><th>Категория</th><th>Остаток</th><th>Уценка</th><th>Статус</th></tr></thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-shipments" data-cabinet-panel="shipments" role="tabpanel" aria-labelledby="cabinet-tab-shipments" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Поставки</h2>
+        <p class="hint">График отгрузок согласует менеджер. Ниже пример строки в демо.</p>
+        <div class="table-scroll">
+          <table class="orders-table" id="shipments-table">
+            <thead><tr><th>№</th><th>Дата</th><th>Склад</th><th>Позиций</th><th>Статус</th></tr></thead>
+            <tbody id="shipments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-documents" data-cabinet-panel="documents" role="tabpanel" aria-labelledby="cabinet-tab-documents" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Документы</h2>
+        <p class="hint">Загрузка файлов появится с CRM. Пока подготовьте пакет по списку.</p>
+        <ul class="partner-checklist">
+          <li>Уставные документы и реквизиты</li>
+          <li>Подтверждение прав на бренд (дистрибьютор / производитель)</li>
+          <li>Сертификаты на продукцию, если требуются для категории</li>
+          <li>Согласие работать по договору и <a href="../usloviya/index.html">условиям портала</a></li>
+        </ul>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-procurement" data-cabinet-panel="procurement" role="tabpanel" aria-labelledby="cabinet-tab-procurement" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Закупки</h2>
+        <p class="hint">Вопросы по договору и ассортименту. В демо письмо не уходит.</p>
+        <p><a class="text-link" href="https://desidesioss.github.io/chistobaza/kontakty/">Контакты закупок на витрине</a></p>
+        <form class="partner-procurement-form" id="procurement-form" novalidate>
+          <label class="field">Тема<input class="field-input" name="subject" maxlength="120" autocomplete="off"></label>
+          <label class="field field-wide">Сообщение<textarea class="field-input" name="body" rows="4" maxlength="2000"></textarea></label>
+          <button class="btn btn-primary" type="submit">Сохранить черновик (демо)</button>
+        </form>
+        <p class="hint" id="procurement-draft-hint" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-grid">

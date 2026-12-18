@@ -1,3 +1,5 @@
+export const MIN_PASSWORD_LENGTH = 8;
+
 const USERS_KEY = "partner_stoklot_users.v1";
 const SESSION_KEY = "partner_stoklot_session.v1";
 const APPLICATIONS_KEY = "partner_stoklot_applications.v1";
@@ -43,7 +45,9 @@ export async function registerApplication(storageApi, fields) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) errors.push(["email", "Некорректная почта."]);
   if (!fields.brands.trim()) errors.push(["brands", "Укажите бренды."]);
   if (!fields.categories.trim()) errors.push(["categories", "Опишите категории."]);
-  if (fields.password.length < 4) errors.push(["password", "Пароль короче 4 символов."]);
+  if (fields.password.length < MIN_PASSWORD_LENGTH) {
+    errors.push(["password", `Пароль короче ${MIN_PASSWORD_LENGTH} символов.`]);
+  }
   if (fields.password !== fields.passwordConfirm) errors.push(["passwordConfirm", "Пароли не совпадают."]);
   if (!fields.consent) errors.push(["consent", "Нужно согласие с условиями."]);
   if (errors.length) return { ok: false, errors };
@@ -58,7 +62,12 @@ export async function registerApplication(storageApi, fields) {
   const user = {
     email,
     company: fields.company.trim(),
+    inn: fields.inn.trim(),
     person: fields.person.trim(),
+    phone: fields.phone.trim(),
+    brands: fields.brands.trim(),
+    categories: fields.categories.trim(),
+    comment: fields.comment.trim(),
     passwordHash,
     status: "pending",
     createdAt: new Date().toISOString(),
@@ -106,4 +115,10 @@ export function requireSession(storageApi) {
   const session = getSession(storageApi);
   if (!session?.email) return null;
   return session;
+}
+
+export function findUser(storageApi, emailRaw) {
+  const email = emailRaw.trim().toLowerCase();
+  const users = readJson(storageApi, USERS_KEY, []);
+  return users.find((u) => u.email === email) || null;
 }

@@ -25,6 +25,10 @@ function setInvalid(names) {
   });
 }
 
+if (new URLSearchParams(window.location.search).get("registered") === "1") {
+  showAlert(["Заявка сохранена в демо. Войдите той же почтой и паролем (не короче 8 символов)."]);
+}
+
 const form = document.getElementById("partner-login-form");
 if (form) {
   form.addEventListener("submit", async (event) => {

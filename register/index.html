@@ -58,8 +58,8 @@
           <label class="field" data-field="brands">Бренды и ваш статус<input class="field-input" name="brands" maxlength="240" placeholder="Например: дистрибьютор SYNERGETIC" required></label>
           <label class="field field-wide" data-field="categories">Категории и ассортимент<textarea class="field-input" name="categories" rows="3" maxlength="1200" required placeholder="Что готовы поставлять, SKU, объём в месяц"></textarea></label>
           <label class="field field-wide" data-field="comment">Комментарий<textarea class="field-input" name="comment" rows="2" maxlength="800"></textarea></label>
-          <label class="field" data-field="password">Пароль для будущего кабинета<input class="field-input" name="password" type="password" autocomplete="new-password" maxlength="64" required></label>
-          <label class="field" data-field="passwordConfirm">Повтор пароля<input class="field-input" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="64" required></label>
+          <label class="field" data-field="password">Пароль для будущего кабинета<input class="field-input" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></label>
+          <label class="field" data-field="passwordConfirm">Повтор пароля<input class="field-input" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></label>
         </div>
         <label class="checkline"><input type="checkbox" name="consent" required><span>Согласен с <a href="../usloviya/index.html">условиями для поставщиков</a> и на обработку данных из анкеты.</span></label>
         <button class="btn btn-primary" type="submit">Отправить заявку</button>

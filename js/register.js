@@ -55,7 +55,6 @@ if (form) {
       return;
     }
     setInvalid(new Set());
-    showAlert(["Заявка сохранена (демо). Войдите теми же почтой и паролем. Кабинет пока заглушка, доступ после договора в проде."]);
-    form.querySelector('button[type="submit"]')?.setAttribute("disabled", "true");
+    window.location.href = "../login/index.html?registered=1";
   });
 }

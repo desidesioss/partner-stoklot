@@ -210,8 +210,115 @@ export function stepsBlock(dir, slaDays = REVIEW_SLA_DAYS) {
         <li><span>01</span><div><h3>Анкета</h3><p>Заполните компанию, ИНН, категории и контакты на <a href="${e(registerHref)}">странице заявки</a>.</p></div></li>
         <li><span>02</span><div><h3>Рассмотрение</h3><p>Закупки смотрят ассортимент и документы на бренд. Ответим на почту из анкеты.</p></div></li>
         <li><span>03</span><div><h3>Договор</h3><p>Согласуем поставки, ЭДО и график. Без договора кабинет не открываем.</p></div></li>
-        <li><span>04</span><div><h3>Кабинет поставщика</h3><p>Номенклатура, поставки и отчёты появятся в личном кабинете. Сейчас раздел в разработке.</p></div></li>
+        <li><span>04</span><div><h3>Кабинет поставщика</h3><p>После договора работаете в кабинете: номенклатура, поставки, документы. Сейчас доступен <a href="${e(pageHref(dir, "kabinet"))}">демо-режим</a> в браузере.</p></div></li>
       </ol>
     </div>
   </section>`;
+}
+
+const PARTNER_CABINET_TABS = [
+  { id: "overview", label: "Обзор" },
+  { id: "profile", label: "Профиль" },
+  { id: "catalog", label: "Номенклатура" },
+  { id: "shipments", label: "Поставки" },
+  { id: "documents", label: "Документы" },
+  { id: "procurement", label: "Закупки" },
+];
+
+function partnerCabinetNavMarkup(dir) {
+  const tabs = PARTNER_CABINET_TABS.map((tab, index) => (
+    `<button class="cabinet-nav-link" type="button" role="tab" id="cabinet-tab-${e(tab.id)}" data-cabinet-tab="${e(tab.id)}" aria-controls="cabinet-panel-${e(tab.id)}" aria-selected="${index === 0 ? "true" : "false"}" tabindex="${index === 0 ? "0" : "-1"}">${e(tab.label)}</button>`
+  )).join("");
+  return `<nav class="cabinet-nav" aria-label="Разделы кабинета поставщика">
+    <div class="cabinet-nav-head">
+      <span class="cabinet-nav-mark" aria-hidden="true"></span>
+      <p class="cabinet-nav-label">Кабинет поставщика</p>
+    </div>
+    <div class="cabinet-nav-tabs" role="tablist" aria-orientation="vertical">${tabs}</div>
+    <button class="btn btn-ghost cabinet-nav-logout" type="button" id="cabinet-logout">Выйти</button>
+  </nav>`;
+}
+
+export function partnerCabinetMarkup(dir, slaDays = REVIEW_SLA_DAYS) {
+  const termsHref = pageHref(dir, "usloviya");
+  const kontaktyHref = storeHref("kontakty");
+  return `<section class="section cabinet-section">
+  <h1 class="visually-hidden">Личный кабинет поставщика</h1>
+  <div class="shell cabinet-shell dashboard-section" id="partner-dashboard">
+    ${partnerCabinetNavMarkup(dir)}
+    <div class="cabinet-main">
+      <div class="cabinet-demo-banner auth-demo partner-demo-banner" role="note">
+        <p class="auth-demo-label">Демо-режим</p>
+        <p class="auth-demo-values">Кабинет работает только в этом браузере. Позиции и поставки ниже для примера. После CRM данные будут с сервера. Не используйте важные пароли.</p>
+      </div>
+      <header class="cabinet-welcome" id="cabinet-welcome">
+        <div class="cabinet-welcome-text">
+          <p class="cabinet-welcome-kicker">Поставщик</p>
+          <p class="cabinet-welcome-company" id="cabinet-welcome-company"></p>
+          <p class="partner-status-badge" id="cabinet-status-line" hidden></p>
+        </div>
+        <dl class="cabinet-welcome-stats partner-welcome-stats">
+          <div><dt>Позиций (демо)</dt><dd id="welcome-sku">0</dd></div>
+          <div><dt>Поставок (демо)</dt><dd id="welcome-shipments">0</dd></div>
+        </dl>
+      </header>
+      <div class="form-alert cabinet-main-alert" id="dashboard-alert" role="alert" hidden></div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-overview" data-cabinet-panel="overview" role="tabpanel" aria-labelledby="cabinet-tab-overview" tabindex="0">
+        <h2 class="cabinet-panel-title">Обзор</h2>
+        <p class="hint cabinet-panel-lede" id="overview-lede"></p>
+        <ul class="partner-checklist" id="overview-checklist">
+          <li>Анкета отправлена в демо-хранилище браузера</li>
+          <li>Закупки ответят на почту из анкеты в срок до ${slaDays} раб. дней</li>
+          <li>После договора и ЭДО позиции выводятся на <a href="${e(storeHref())}">витрину опта</a></li>
+        </ul>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-profile" data-cabinet-panel="profile" role="tabpanel" aria-labelledby="cabinet-tab-profile" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Профиль</h2>
+        <p class="hint">Данные из заявки. Изменения через менеджера закупок до подключения CRM.</p>
+        <dl class="partner-profile-dl" id="partner-profile"></dl>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-catalog" data-cabinet-panel="catalog" role="tabpanel" aria-labelledby="cabinet-tab-catalog" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Номенклатура</h2>
+        <p class="hint">Пример карточек в демо. В проде список синхронизируется с витриной.</p>
+        <div class="table-scroll">
+          <table class="orders-table" id="catalog-table">
+            <thead><tr><th>SKU</th><th>Название</th><th>Категория</th><th>Остаток</th><th>Уценка</th><th>Статус</th></tr></thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-shipments" data-cabinet-panel="shipments" role="tabpanel" aria-labelledby="cabinet-tab-shipments" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Поставки</h2>
+        <p class="hint">График отгрузок согласует менеджер. Ниже пример строки в демо.</p>
+        <div class="table-scroll">
+          <table class="orders-table" id="shipments-table">
+            <thead><tr><th>№</th><th>Дата</th><th>Склад</th><th>Позиций</th><th>Статус</th></tr></thead>
+            <tbody id="shipments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-documents" data-cabinet-panel="documents" role="tabpanel" aria-labelledby="cabinet-tab-documents" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Документы</h2>
+        <p class="hint">Загрузка файлов появится с CRM. Пока подготовьте пакет по списку.</p>
+        <ul class="partner-checklist">
+          <li>Уставные документы и реквизиты</li>
+          <li>Подтверждение прав на бренд (дистрибьютор / производитель)</li>
+          <li>Сертификаты на продукцию, если требуются для категории</li>
+          <li>Согласие работать по договору и <a href="${e(termsHref)}">условиям портала</a></li>
+        </ul>
+      </div>
+      <div class="cabinet-panel cabinet-card" id="cabinet-panel-procurement" data-cabinet-panel="procurement" role="tabpanel" aria-labelledby="cabinet-tab-procurement" tabindex="0" hidden>
+        <h2 class="cabinet-panel-title">Закупки</h2>
+        <p class="hint">Вопросы по договору и ассортименту. В демо письмо не уходит.</p>
+        <p><a class="text-link" href="${e(kontaktyHref)}">Контакты закупок на витрине</a></p>
+        <form class="partner-procurement-form" id="procurement-form" novalidate>
+          <label class="field">Тема<input class="field-input" name="subject" maxlength="120" autocomplete="off"></label>
+          <label class="field field-wide">Сообщение<textarea class="field-input" name="body" rows="4" maxlength="2000"></textarea></label>
+          <button class="btn btn-primary" type="submit">Сохранить черновик (демо)</button>
+        </form>
+        <p class="hint" id="procurement-draft-hint" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>`;
 }
